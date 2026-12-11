@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=2">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Implementation Notes | Veronika Hrytsyk</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+  <main class="container py-5" id="main">
+    <a href="index.html" class="btn btn-outline-light mb-5">
+      ← Return to portfolio
+    </a>
+
+    <p class="eyebrow">Data Visualisation CA2</p>
+    <h1 class="display-4 mb-4">Implementation notes</h1>
+
+    <p class="lead">
+      A single-page portfolio presenting my project management interests,
+      computing background, experience and selected projects.
+    </p>
+
+    <section class="mt-5" aria-labelledby="hostingTitle">
+      <h2 class="h3" id="hostingTitle">Hosted website</h2>
+
+      <!-- Replace this paragraph with the live URL after publication. -->
+      <p>Hosting URL: pending publication.</p>
+    </section>
+
+    <section class="mt-5" aria-labelledby="bootstrapTitle">
+      <h2 class="h3" id="bootstrapTitle">
+        Bootstrap components and layout
+      </h2>
+
+      <p>Bootstrap version: 5.3.8.</p>
+
+      <div class="table-responsive">
+        <table class="table">
+          <caption>
+            Bootstrap features used in the portfolio and their purpose.
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Location</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Navbar and Collapse</th>
+              <td>Main navigation and module grades</td>
+              <td>
+                Collapses the navigation on smaller screens and lets visitors
+                show or hide the module table. Custom code closes the mobile
+                menu after a section link is selected, using Bootstrap's API.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Grid and containers</th>
+              <td>Throughout the page</td>
+              <td>
+                Organises content into responsive columns that
+                stack on smaller screens.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Cards</th>
+              <td>Projects</td>
+              <td>
+                Groups each project's description, contribution
+                and technologies into a consistent unit.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Buttons</th>
+              <td>Hero, filters, grades, project materials and contact</td>
+              <td>
+                Gives actions a consistent appearance and
+                distinguishes primary actions from secondary ones.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Badges</th>
+              <td>Projects and skills</td>
+              <td>
+                Identifies technologies, collaboration context
+                and project status.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Form controls and select</th>
+              <td>Education and grades</td>
+              <td>
+                Provides labelled controls for module search
+                and stage selection.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Responsive table</th>
+              <td>Education and grades</td>
+              <td>
+                Presents module results in comparable rows,
+                with a responsive wrapper for narrow screens.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Modal</th>
+              <td>Contact, TrackSphere and Together We Jump</td>
+              <td>
+                Three labelled dialogs display contact details and larger
+                project screenshots without leaving the page. Screenshot
+                dialogs use modal-xl, modal-dialog-centered and
+                modal-dialog-scrollable; longer images scroll inside the body.
+                Close buttons and Escape dismiss the dialogs.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Responsive image and accessibility utilities</th>
+              <td>Hero, controls and supporting link text</td>
+              <td>
+                img-fluid supports the portrait layout. visually-hidden and
+                visually-hidden-focusable provide additional link information
+                and a keyboard-accessible skip link. Custom CSS sizes project previews.
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">Utility classes</th>
+              <td>Throughout the page</td>
+              <td>
+                Handles spacing, alignment, flex layouts and
+                visibility, including hiding filtered results.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-5" aria-labelledby="javascriptTitle">
+      <h2 class="h3" id="javascriptTitle">
+        Custom JavaScript features
+      </h2>
+
+      <article class="mt-4">
+        <h3 class="h5">1. Project category filtering</h3>
+
+        <p>
+          Category buttons dynamically show matching project cards.
+          The selected button's appearance and aria-pressed state
+          update together, and a live result count reports the
+          number of visible projects. All projects restores the
+          complete collection.
+        </p>
+
+        <p>
+          This helps visitors focus on project planning,
+          development or research without leaving the page.
+        </p>
+      </article>
+
+      <article class="mt-4">
+        <h3 class="h5">2. Module search and stage filtering</h3>
+
+        <p>
+          A case-insensitive text search works together with a
+          stage selector to filter the module table. The visible
+          count updates automatically, and an empty-state message
+          appears when no modules match.
+        </p>
+
+        <p>
+          This helps visitors find relevant academic results
+          without scanning the entire table.
+        </p>
+      </article>
+
+      <p>
+        Both features are implemented in script.js. Bootstrap
+        supplies the Collapse and Modal behaviour; those built-in
+        interactions are separate from the two custom features above.
+        The mobile-menu closing helper also uses Bootstrap's Collapse API
+        and is not counted as a separate standalone feature.
+      </p>
+    </section>
+
+    <section class="mt-5" aria-labelledby="designTitle">
+      <h2 class="h3" id="designTitle">Design and usability decisions</h2>
+
+      <ul class="skill-list">
+        <li>
+          A consistent blue and pink palette distinguishes actions,
+          headings and supporting details against a dark background.
+        </li>
+        <li>
+          Typography, spacing and section labels establish hierarchy.
+          Related information is grouped into cards and panels, applying
+          proximity and similarity to make the page easier to scan.
+        </li>
+        <li>
+          The hero introduces my professional direction and provides
+          direct access to projects and my CV. Module grades use progressive
+          disclosure so detailed results do not dominate the initial overview.
+        </li>
+        <li>
+          Project descriptions distinguish individual contributions,
+          team work and research still in progress.
+        </li>
+        <li>
+          Filter counts, selected states and empty-state feedback
+          make the effect of user actions visible (visibility of system status).
+          Clear labels support recognition rather than recall.
+        </li>
+        <li>
+          Semantic headings, labelled controls, a skip link,
+          image alternative text and visible keyboard focus
+          support accessibility.
+        </li>
+        <li>
+          Responsive layouts adapt the content to smaller screens.
+          Reduced-motion preferences are respected in the stylesheet.
+        </li>
+      </ul>
+    </section>
+
+    <section class="mt-5" aria-labelledby="materialsTitle">
+      <h2 class="h3" id="materialsTitle">Project presentation and materials</h2>
+      <ul class="skill-list">
+        <li>FinSpace: an independent PM portfolio project created during Year 3,
+          outside university coursework. Its wireframe preview is accompanied
+          by a link to the full project plan PDF, opening in a new tab.</li>
+        <li>TrackSphere: a Year 3 team project with a larger dashboard screenshot
+          available in a modal. The preview is explicitly labelled as using
+          demonstration data; it is not a live connection to the original database.</li>
+        <li>Together We Jump: a Year 2 team game with an actual gameplay screenshot,
+          a larger modal preview, the project grade and a description of my
+          character implementation, movement, jumping and debugging work.</li>
+        <li>Final-year research: an HTML/CSS process diagram uses a semantic ordered
+          list to explain the planned workflow. It is labelled as a plan;
+          no model results are claimed.</li>
+      </ul>
+    </section>
+
+    <section class="mt-5" aria-labelledby="checksTitle">
+      <h2 class="h3" id="checksTitle">Accessibility and verification</h2>
+      <p>Local browser checks were carried out during development on 10 December 2026.</p>
+      <ul class="skill-list">
+        <li>Responsive checks at 320, 390, 768, 1024 and 1440 pixels found no
+          horizontal page overflow in the tested version. Text reflow was also
+          checked at 200% root font size on a 320-pixel viewport.</li>
+        <li>The skip link becomes visible on keyboard focus and transfers focus
+          to the main content. Controls have labels, screenshot buttons have
+          accessible names and modal titles are associated with their dialogs.</li>
+        <li>Modal close buttons and Escape were tested. Screenshot dialogs return
+          focus to their opening button after closing.</li>
+        <li>A computed-colour check of visible text identified low contrast in
+          the light-blue status badge; its text colour was corrected. Long headings,
+          labels and buttons wrap when text is enlarged.</li>
+        <li>Project category counts were checked as 1 planning, 2 development and
+          1 research project. Stage counts were checked as 9, 8 and 7 modules,
+          totalling 24. A search with no matches displays an explanatory message.</li>
+        <li>Image loading and PDF responses were checked locally. Reduced-motion
+          preferences are supported by CSS. These targeted checks do not constitute
+          a full WCAG conformance audit or a complete screen-reader evaluation.</li>
+      </ul>
+    </section>
+
+    <section class="mt-5" aria-labelledby="filesTitle">
+      <h2 class="h3" id="filesTitle">Project files</h2>
+
+      <ul class="skill-list">
+        <li>index.html — portfolio content and Bootstrap markup.</li>
+        <li>style.css — custom styling and responsive adjustments.</li>
+        <li>script.js — custom filtering and search behaviour.</li>
+        <li>assets/ — portrait, project screenshots, FinSpace plan PDF, CV and VH. favicon assets (PNG used in the browser tab; SVG source included).</li>
+        <li>features.html — implementation notes and hosting URL.</li>
+      </ul>
+
+      <p>
+        Bootstrap loads through jsDelivr and requires an internet
+        connection. The layout and custom styling were created
+        for this portfolio rather than using a pre-made portfolio template.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
